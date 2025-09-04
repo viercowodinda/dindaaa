@@ -1,0 +1,256 @@
+ <!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Perbandingan Cinta (Ungu)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#7b2cbf;
+    --bg2:#a18cd1;
+    --heart:#8a4bd6;
+    --text:#ffffff;
+    --maxHeart:220px; /* ubah kalau mau hati lebih besar/kecil */
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family:'Poppins',sans-serif;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background: linear-gradient(135deg, var(--bg2) 0%, #f4c4f3 100%);
+    color:var(--text);
+    padding:20px;
+  }
+
+  .card{
+    width:100%;
+    max-width:880px;
+    text-align:center;
+  }
+
+  h1{margin:14px 0 6px;font-size:26px;font-weight:700;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,0.15)}
+  p.lead{margin:0 0 18px;color:rgba(255,255,255,0.9)}
+
+  /* Input area */
+  .controls{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    margin-bottom:18px;
+    flex-wrap:wrap;
+  }
+  input[type="text"], input[type="number"]{
+    width:180px;
+    padding:10px 12px;
+    border-radius:10px;
+    border:none;
+    font-size:16px;
+    text-align:center;
+  }
+  button{
+    background: #5b21b6;
+    color:white;
+    border:none;
+    padding:10px 18px;
+    border-radius:12px;
+    font-weight:700;
+    cursor:pointer;
+  }
+  button.ghost{ background: rgba(255,255,255,0.15); }
+  button:hover{ transform:translateY(-2px); transition:all .15s ease; }
+
+  /* hearts layout */
+  .hearts{
+    display:flex;
+    gap:40px;
+    justify-content:center;
+    align-items:flex-start;
+    flex-wrap:wrap;
+    margin-top:8px;
+  }
+  .heart-box{
+    width: calc(min(40%, 340px));
+    max-width:var(--maxHeart);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+  }
+  .title{
+    font-weight:600;
+    color:rgba(255,255,255,0.95);
+    font-size:18px;
+  }
+
+  /* svg responsive */
+  .svg-wrap{
+    width:100%;
+    max-width:var(--maxHeart);
+    aspect-ratio: 1 / 1;
+  }
+  svg{ width:100%; height:100%; display:block; }
+
+  /* white text shadow so number visible on heart */
+  .heart-text{
+    fill:#fff;
+    font-weight:700;
+    text-anchor:middle;
+    dominant-baseline:middle;
+    paint-order:stroke fill;
+    stroke: rgba(0,0,0,0.25);
+    stroke-width: 0.6px;
+  }
+
+  /* responsive: stack hearts on very narrow screens */
+  @media (max-width:520px){
+    :root{ --maxHeart:180px; }
+    .heart-box{ width:45%; }
+    input[type="text"]{ width:140px; }
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Perbandingan Cinta</h1>
+    <p class="lead">Isi presentase, lalu klik "Tampilkan"</p>
+
+    <div class="controls" id="inputControls">
+      <input id="percentInput" type="text" inputmode="numeric" placeholder="contoh: 100" />
+      <button id="showBtn">Tampilkan</button>
+      <button id="resetBtn" class="ghost">Reset</button>
+    </div>
+
+    <!-- hearts -->
+    <div class="hearts" id="heartsWrap" aria-hidden="true">
+
+      <!-- left heart (Dinda) -->
+      <div class="heart-box">
+        <div class="title">Presentase Cinta Dinda ke Javier</div>
+
+        <div class="svg-wrap" aria-hidden="false">
+          <!-- SVG heart (viewBox 0 0 32 29.6) -->
+          <svg viewBox="0 0 32 29.6" role="img" aria-label="Hati Dinda">
+            <path d="M23.6,0c-3.4,0-6.3,2.1-7.6,5.1C14.7,2.1,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,5.5,5.6,9.3,14.1,16.5L16,27l1.9-2.1 C26.4,17.7,32,13.9,32,8.4C32,3.8,28.2,0,23.6,0z" fill="var(--heart)"/>
+            <!-- number in center -->
+            <text id="dindaText" class="heart-text" x="50%" y="38%" font-size="8px">0%</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- right heart (Javier) -->
+      <div class="heart-box">
+        <div class="title">Presentase Cinta Javier ke Dinda</div>
+
+        <div class="svg-wrap" aria-hidden="false">
+          <svg viewBox="0 0 32 29.6" role="img" aria-label="Hati Javier">
+            <path d="M23.6,0c-3.4,0-6.3,2.1-7.6,5.1C14.7,2.1,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,5.5,5.6,9.3,14.1,16.5L16,27l1.9-2.1 C26.4,17.7,32,13.9,32,8.4C32,3.8,28.2,0,23.6,0z" fill="var(--heart)"/>
+            <text id="javierText" class="heart-text" x="50%" y="38%" font-size="8px">1000000000000000000000%</text>
+          </svg>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+<script>
+  const showBtn = document.getElementById('showBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const input = document.getElementById('percentInput');
+  const dText = document.getElementById('dindaText');
+  const jText = document.getElementById('javierText');
+
+  // default javier value (sesuai permintaanmu)
+  const defaultJavier = '999999999999999%';
+
+  // helper: pastikan teks berformat dengan '%' di akhir
+  function normalizePercent(raw){
+    raw = String(raw).trim();
+    if(raw === '') return '0%';
+    // hapus spasi gila dan karakter selain digit dan %
+    raw = raw.replace(/[^\d%]/g,'');
+    if(raw.endsWith('%')) return raw;
+    return raw + '%';
+  }
+
+  // fit SVG text: turunkan fontSize sampai text muat dalam lebar target
+  // textElem harus adalah elemen <text> SVG
+  function fitSVGText(textElem, svgBoxWidthPx, maxFont = 30, minFont = 6) {
+    if(!textElem) return;
+    let font = maxFont;
+    textElem.setAttribute('font-size', font + 'px');
+    // loop untuk mengecilkan font hingga muat
+    try {
+      while (font > minFont && textElem.getComputedTextLength() > svgBoxWidthPx * 0.86) {
+        font--;
+        textElem.setAttribute('font-size', font + 'px');
+      }
+    } catch(e) {
+      // fallback: kalau getComputedTextLength tidak tersedia, jangan crash
+    }
+  }
+
+  // hitung lebar area yang aman untuk teks berdasarkan viewBox dan actual rendered width
+  function getSafeWidth(svgElem) {
+    // gunakan lebar elemen SVG dalam pixel
+    const rect = svgElem.getBoundingClientRect();
+    return rect.width || (parseFloat(getComputedStyle(svgElem).width) || 100);
+  }
+
+  function updateAllFits() {
+    // cari parent svg elemen
+    const svgD = dText.closest('svg');
+    const svgJ = jText.closest('svg');
+    const safeD = getSafeWidth(svgD);
+    const safeJ = getSafeWidth(svgJ);
+    // gunakan ukuran maksimum awal berdasarkan lebar
+    fitSVGText(dText, safeD, 3, 6);
+    fitSVGText(jText, safeJ, 3, 6);
+  }
+
+  // show result (dipanggil saat klik)
+  function showResult(){
+    const raw = input.value;
+    const text = normalizePercent(raw);
+    dText.textContent = text;
+    jText.textContent = defaultJavier;
+    // jalankan fitting setelah repaint
+    requestAnimationFrame(updateAllFits);
+    // scroll ke hasil (bagus di HP)
+    setTimeout(()=> {
+      const firstHeart = dText.closest('.svg-wrap');
+      if(firstHeart) firstHeart.scrollIntoView({behavior:'smooth', block:'center'});
+    }, 200);
+  }
+
+  showBtn.addEventListener('click', showResult);
+  input.addEventListener('keydown', (e)=> { if(e.key === 'Enter') showResult(); });
+
+  resetBtn.addEventListener('click', ()=>{
+    input.value = '';
+    dText.textContent = '0%';
+    jText.textContent = defaultJavier;
+    requestAnimationFrame(updateAllFits);
+    input.focus();
+  });
+
+  // responsif: ketika ukuran window berubah, refit teks
+  let tmr;
+  window.addEventListener('resize', ()=> {
+    clearTimeout(tmr);
+    tmr = setTimeout(updateAllFits, 120);
+  });
+
+  // initial fit for default javier
+  window.addEventListener('load', ()=> {
+    jText.textContent = defaultJavier;
+    dText.textContent = '0%';
+    requestAnimationFrame(updateAllFits);
+  });
+</script>
+</body>
+</html>
